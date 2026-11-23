@@ -1,15 +1,15 @@
 # Self-Balancing-Robot
-Creating a prototype of the two wheeled self-balancing robot.
+Creating a prototype of the two wheeled self-balancing robot using Arduino IDE. 
 
-Tools
+# Tools
 - 3D printer
 - Soldering kit
 
-Materials
+# Materials
 - 3D printing filament
 - Solder and flux
 
-Items
+# Items
 - Breadboard
 - Arduino UNO
 - GY-521
