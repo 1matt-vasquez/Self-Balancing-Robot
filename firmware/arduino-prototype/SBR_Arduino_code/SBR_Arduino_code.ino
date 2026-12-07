@@ -1,5 +1,19 @@
-// C++ code
-// Self balancing robot code for Arduino
+/*
+ * Self-Balancing Robot — Arduino Uno prototype sketch
+ *
+ * Hardware: Arduino Uno, GY-521 (MPU-6050) over I2C, L293D motor driver,
+ * DC gear motors. This is the early prototype, kept for reference — the
+ * current firmware is the ESP32 version in firmware/esp32/.
+ *
+ * This sketch mirrors the ESP32 sketch: it reads the MPU-6050 directly over
+ * I2C, fuses gyro + accelerometer with no Kalman filter.
+ *
+ * SAFETY: the robot stops if it leans past 45 degrees. Keep hands clear
+ * of the wheels while testing.
+ *
+ * Notes:
+ * - PID gains can be tuned manually (Kp 170, Ki 10.2, Kd 70.5). 
+ */
 
 // adding libraries
 #include "Wire.h"
@@ -53,36 +67,6 @@ void setup()
 }
 
 // Function
-void backward(int speed)
-{
-  analogWrite(Lspeed, speed);
-  analogWrite(Rspeed, speed);
-  digitalWrite(LM1, HIGH);
-  digitalWrite(RM1, HIGH);
-  digitalWrite(LM2, LOW);
-  digitalWrite(RM2, LOW);
-}
-
-void forward(int speed)
-{
-  analogWrite(Lspeed, speed);
-  analogWrite(Rspeed, speed);
-  digitalWrite(LM2, HIGH);
-  digitalWrite(RM2, HIGH);
-  digitalWrite(LM1, LOW);
-  digitalWrite(RM1, LOW);
-}
-
-void stop()
-{
-  analogWrite(Lspeed, 0);
-  analogWrite(Rspeed, 0);
-  digitalWrite(LM2, LOW);
-  digitalWrite(RM1, LOW);
-  digitalWrite(LM1, LOW);
-  digitalWrite(RM2, LOW);
-}
-
 void move(int LPWM, int RPWM)
 {
     digitalWrite(LM1, LPWM > 0);
@@ -124,10 +108,6 @@ void loop()
  Serial.print(angle);
  Serial.print(" | Control Signal: ");
  Serial.println(U);
-  //if (angle > 1.5) {
-  //  backward(U); // move backward if the angle is positive
-  //} else if (angle < -1.5) {
-  //  forward(U); // move forward if the angle is negative
-  //}
+
  delay(10); // small delay for stability
 }
