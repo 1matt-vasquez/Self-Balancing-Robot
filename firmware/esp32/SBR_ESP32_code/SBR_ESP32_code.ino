@@ -19,9 +19,6 @@
  *   high or the motors will not move.
  * - BIN1 is on GPIO 2, a boot strapping pin. If the board ever refuses to
  *   boot, move BIN1 to another GPIO.
- * - PID gains are in time-correct units (Ki in 1/s, Kd in s). They were
- *   rescaled from the earlier per-loop values (Ki 1.5, Kd 90) so the
- *   control output is identical at the 250 Hz loop rate.
  * - Uncomment the roll variables if using roll and comment out pitch.
  */
 
