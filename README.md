@@ -1,6 +1,6 @@
 # Self-Balancing Robot
 
-A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a custom PCB. The goal is a robot that balances on its own using sensor fusion (complementary filter, then Kalman filter) and PID control. This project is AI assisted, however, all code should be able to be explained and understood before implementing.
+A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a custom PCB. The goal is a robot that balances on its own using a 1-D Kalman filter for sensor fusion and PID control. This project is AI assisted, however, all code should be able to be explained and understood before implementing.
 
 **Status:** in progress. The custom PCB (v1.1) is ordered and in transit; assembly and first balance tests are next.
 
@@ -22,23 +22,13 @@ A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a 
 
 ## Firmware
 
-The main firmware is the ESP32 sketch in `firmware/esp32/SBR_ESP32_code/`. It reads the MPU-6050 directly over I2C (no sensor library), fuses gyro + accelerometer with a 1-D Kalman filter (pitch axis), and drives both motors with a PID loop at 250 Hz.
+The main firmware is the ESP32 sketch in `firmware/esp32/SBR_ESP32_code/`. It reads the MPU-6050 directly over I2C (no sensor library), fuses gyro + accelerometer with a 1-D Kalman filter (pitch axis), and drives both motors with a PID loop at 250 Hz. The Kalman filter in that sketch is the signal processing for this project.
 
 1. Install the ESP32 board package in the Arduino IDE.
 2. Run `firmware/esp32/SBR_DRV8833_test/` first to check motor wiring and direction.
 3. Open `firmware/esp32/SBR_ESP32_code/SBR_ESP32_code.ino` and upload with the battery disconnected.
 
 The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, kept for reference.
-
-## Signal processing
-
-`signal-processing/` has the Python learning code behind the balancing: FFT analysis of the tilt signal, digital filtering and the complementary filter. It runs on synthetic data so far — the next step is feeding it real MPU-6050 data from the robot.
-
-- Week 1: maths tools and time-domain signals.
-- Week 2: FFT (`week2_fft.py`).
-- Week 3: digital filters and the complementary filter (`week3_filters.py`).
-- Week 4: Kalman filter tilt fusion (next).
-- Week 5: PID control (next).
 
 ## PCB
 
@@ -68,21 +58,17 @@ The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, k
 │       │   └── SBR_MPU6050_test.ino
 │       └── SBR_MPU6050_library_test/
 │           └── SBR_MPU6050_library_test.ino
-├── pcb/
-│   ├── README.md
-│   └── SBR_PCB/
-│       ├── SBR PCB.kicad_sch
-│       ├── SBR PCB.kicad_pcb
-│       ├── SBR PCB.kicad_pro
-│       ├── DRV8833.pretty/
-│       ├── self locking push switch.pretty/
-│       ├── fp-lib-table
-│       ├── gerbers-v1.0/
-│       └── gerbers-v1.1/
-└── signal-processing/
+└── pcb/
     ├── README.md
-    ├── week2_fft.py
-    └── week3_filters.py
+    └── SBR_PCB/
+        ├── SBR PCB.kicad_sch
+        ├── SBR PCB.kicad_pcb
+        ├── SBR PCB.kicad_pro
+        ├── DRV8833.pretty/
+        ├── self locking push switch.pretty/
+        ├── fp-lib-table
+        ├── gerbers-v1.0/
+        └── gerbers-v1.1/
 ```
 
 ## Roadmap
@@ -90,15 +76,13 @@ The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, k
 - [x] Custom PCB designed (v1.0) and revised (v1.1)
 - [ ] PCB assembled
 - [ ] MPU-6050 readings verified on hardware
-- [ ] Complementary filter running on the ESP32
-- [ ] Kalman filter fusion
+- [ ] Kalman filter verified on hardware
 - [ ] PID tuned and robot balancing
 
 ## Dependencies
 
 - Arduino IDE with the ESP32 board package
 - MPU6050_light library (Arduino Uno prototype only)
-- Python 3 with NumPy, SciPy and Matplotlib (signal-processing scripts)
 
 ## Licence
 
