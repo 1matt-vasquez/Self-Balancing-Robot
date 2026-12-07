@@ -19,7 +19,7 @@ Notes: DRV8833 STBY is tied to +3.3 V on the PCB. BIN1 is on GPIO 2, a boot stra
 # Items
 
 - ESP32 devkit (classic WROOM-32, 30-pin)
-- BreadBaord
+- BreadBoard
 - GY-521 (MPU-6050)
 - DRV8833 module
 - Custom PCB (9 × 5 cm)
