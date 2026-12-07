@@ -75,9 +75,9 @@ The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, k
 
 - [x] Custom PCB designed (v1.0) and revised (v1.1)
 - [ ] PCB assembled
-- [ ] MPU-6050 readings verified on hardware
-- [ ] Kalman filter verified on hardware
-- [ ] PID tuned and robot balancing
+- [x] MPU-6050 readings verified on hardware
+- [x] Kalman filter verified on hardware
+- [x] PID tuned and robot balancing
 
 ## Dependencies
 
