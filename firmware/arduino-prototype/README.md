@@ -11,7 +11,7 @@ The prototype sketch (`SBR_Arduino_code/`) mirrors the ESP32 sketch: raw MPU-605
 - `SBR_Arduino_code/` — the balancing sketch: raw MPU-6050 reads, 1-D Kalman filter (pitch axis), PID at 250 Hz, L293D driver.
 - `SBR_L293D_test/` — motor driver test: forward, stop, reverse, stop, on a loop. Run this first to check motor wiring and direction.
 - `SBR_MPU6050_test/` — sensor test: Michael Schoeffler's 2017 raw GY-521 example, prints a rough tilt angle from the raw accelerometer X reading.
-- `SBR_MPU6050_library_test/` — sensor test using the MPU6050_light library: prints the tilt angle from the library's own sensor fusion. Use it to check the GY-521 reads and the angle is sane before running the balancing sketch.
+- `SBR_MPU6050(library)_test/` — sensor test using the MPU6050_light library: prints the tilt angle from the library's own sensor fusion. Use it to check the GY-521 reads and the angle is sane before running the balancing sketch.
 
 
 # Tools
