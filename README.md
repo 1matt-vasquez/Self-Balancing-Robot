@@ -60,6 +60,9 @@ The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, k
 │           └── SBR_MPU6050_library_test.ino
 └── pcb/
     ├── README.md
+    ├── schematic.png
+    ├── footprint.png
+    ├── model.png
     └── SBR_PCB/
         ├── SBR PCB.kicad_sch
         ├── SBR PCB.kicad_pcb
@@ -67,7 +70,6 @@ The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, k
         ├── DRV8833.pretty/
         ├── self locking push switch.pretty/
         ├── fp-lib-table
-        ├── gerbers-v1.0/
         └── gerbers-v1.1/
 ```
 
