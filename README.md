@@ -1,6 +1,6 @@
 # Self-Balancing Robot
 
-A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a custom PCB. The goal is a robot that balances on its own using sensor fusion (complementary filter, then Kalman filter) and PID control.
+A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a custom PCB. The goal is a robot that balances on its own using sensor fusion (complementary filter, then Kalman filter) and PID control. This project is AI assisted, however, all code should be able to be explained and understood before implementing.
 
 **Status:** in progress. The custom PCB (v1.1) is ordered and in transit; assembly and first balance tests are next.
 
