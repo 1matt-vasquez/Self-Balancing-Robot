@@ -6,7 +6,7 @@
  * current firmware is the ESP32 version in firmware/esp32/.
  *
  * This sketch mirrors the ESP32 sketch: it reads the MPU-6050 directly over
- * I2C, fuses gyro + accelerometer with no Kalman filter.
+ * I2C, with no Kalman filter.
  *
  * SAFETY: the robot stops if it leans past 45 degrees. Keep hands clear
  * of the wheels while testing.
