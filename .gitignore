@@ -26,6 +26,8 @@ fp-info-cache
 *.kicad_pcb-bak
 *.kicad_sch-bak
 _autosave-*
+*.kicad_prl
+fp-lib-table.bak
 
 # Editor
 .vscode/
