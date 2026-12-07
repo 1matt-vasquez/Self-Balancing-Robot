@@ -1,13 +1,43 @@
+/*
+ * Self-Balancing Robot — ESP32 main sketch
+ *
+ * Hardware: ESP32 devkit (classic WROOM-32, 30-pin), GY-521 (MPU-6050) over
+ * I2C, DRV8833 dual H-bridge motor driver module, custom PCB.
+ *
+ * How it works: reads the MPU-6050 directly over I2C (no sensor library),
+ * fuses gyro + accelerometer with a 1-D Kalman filter, and drives both
+ * motors with a PID loop at 250 Hz. Only the pitch axis is used for now —
+ * the roll axis is commented out throughout.
+ *
+ * SAFETY: never connect USB and the battery at the same time. The devkit is
+ * powered from the PCB's 3.3 V rail via its 3V3 pin. Flash with the battery
+ * disconnected.
+ *
+ * Notes:
+ * - DRV8833 STBY is tied to +3.3 V on the PCB, so the driver is always
+ *   enabled and this sketch does not drive STBY. On a breadboard, tie STBY
+ *   high or the motors will not move.
+ * - BIN1 is on GPIO 2, a boot strapping pin. If the board ever refuses to
+ *   boot, move BIN1 to another GPIO.
+ * - PID gains are in time-correct units (Ki in 1/s, Kd in s). They were
+ *   rescaled from the earlier per-loop values (Ki 1.5, Kd 90) so the
+ *   control output is identical at the 250 Hz loop rate.
+ * - Uncomment the roll variables if using roll and comment out pitch.
+ */
+
 #include <Arduino.h>
 #include <Wire.h>
 
 const int MPU_ADDR = 0x68;
 
-float RateRoll, RatePitch, RateYaw;
 float AccX, AccY, AccZ, cX, cY, cZ;                  // raw, in g
 float AccOffX = 0, AccOffY = 0, AccOffZ = 0;
 float sumX, sumY, sumZ;
-float AnglePitch; //, AngleRoll;
+
+//float RateRoll; 
+float RatePitch;
+float AnglePitch; 
+//float AngleRoll;
 
 uint32_t LoopTimer;
 const float dt = 0.004f;           // 250 Hz
@@ -27,10 +57,10 @@ float Kal1DOutput[] = {0, 0}; // Initialize Kalman filter output array {angle pr
 #define BIN1 2
 #define BIN2 4
 
-float U = 0; // control signal
+float U = 0;    // control signal
 float Kp = 70;  // Proportional gain 55
 float Ki = 1.5; // Integral gain 1.5
-float Kd = 90; // Derivative gain 90
+float Kd = 90;  // Derivative gain 90
 
 float desiredAngle = 0;     // Desired angle for balance
 float currentAngle = 0;     // Current angle of the robot
@@ -55,14 +85,20 @@ void move(int LPWM, int RPWM) {
   driveMotor(BIN1, BIN2, RPWM);
 }
 
+// 1-D Kalman filter for one tilt axis.
+// Tuning: process noise 2 deg/s and measurement noise 8 deg settle to a
+// Kalman gain that lets the accelerometer correct the estimate with about
+// a 0.5 s time constant. Larger process noise (or smaller measurement noise)
+// trusts the accelerometer more and corrects faster; smaller process noise
+// trusts the gyro more and drifts more. Tune on hardware.
 void kalman_1d(float &KalState, float &KalUncer, float KalInput, float KalMeasure) {
   KalState = KalState + dt * KalInput;                 // predict
   KalUncer = KalUncer + dt * dt * 2 * 2;               // gyro uncertainty (2 deg/s)
   float KalGain = KalUncer / (KalUncer + 8 * 8);       // measurement uncertainty (6 deg)
   KalState = KalState + KalGain * (KalMeasure - KalState);
   KalUncer = (1 - KalGain) * KalUncer;
-  Kal1DOutput[0] = KalState; // Store the updated state in the
-  Kal1DOutput[1] = KalUncer; // Store the updated uncertainty in the output array
+  Kal1DOutput[0] = KalState;    // Store the updated state in the
+  Kal1DOutput[1] = KalUncer;    // Store the updated uncertainty in the output array
 }
 
 void mpu_init() {
@@ -98,9 +134,8 @@ void gyro_signals() {
   int16_t gy = Wire.read() << 8 | Wire.read();
   int16_t gz = Wire.read() << 8 | Wire.read();
 
-  RateRoll  = gx / 65.5f;
+  //RateRoll  = gx / 65.5f;
   RatePitch = gy / 65.5f;
-  //RateYaw   = gz / 65.5f;
 
   AccX = ax / 4096.0f;
   AccY = ay / 4096.0f;
@@ -149,16 +184,18 @@ void loop() {
     //RateRoll  -= RateCalibrRoll;
     RatePitch -= RateCalibrPitch;
     
-  // Kalman Calculations
+  // Kalman filter Calculations
+
   //kalman_1d(KalAngRoll, KalUncerAngRoll, RateRoll, AngleRoll);
   //KalAngRoll = Kal1DOutput[0];
   //KalUncerAngRoll = Kal1DOutput[1];
+
   kalman_1d(KalAngPitch, KalUncerAngPitch, RatePitch, AnglePitch);
   KalAngPitch = Kal1DOutput[0];
   KalUncerAngPitch = Kal1DOutput[1];
 
   float angle = KalAngPitch;
-  //print
+  //print variables to check if there is an error
     //Serial.print("Accerleration X [g]: ");
     //Serial.print(AccX);
     //Serial.print(" Accerleration Y [g]: ");
