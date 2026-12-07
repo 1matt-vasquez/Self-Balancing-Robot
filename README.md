@@ -2,12 +2,12 @@
 
 A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a custom PCB. The goal is a robot that balances on its own using a 1-D Kalman filter for sensor fusion and PID control. This project is AI assisted, however, all code should be able to be explained and understood before implementing.
 
-**Status:** in progress. The custom PCB (v1.1) is ordered and in transit; assembly and first balance tests are next.
+**Status:** balancing verified on a breadboard prototype. The custom PCB (v1.1) is ordered and in transit; next is assembling the PCB and re-testing the same firmware on it.
 
 ## Hardware
 
 | Part | Notes |
-|---|---|
+| --- | --- |
 | ESP32 devkit (classic WROOM-32, 30-pin) | Main controller |
 | GY-521 (MPU-6050) | Accelerometer + gyroscope, I²C |
 | DRV8833 dual H-bridge module | Motor driver, 2.7–10.8 V VM |
@@ -22,13 +22,13 @@ A two-wheeled self-balancing robot built around an ESP32, an MPU-6050 IMU and a 
 
 ## Firmware
 
-The main firmware is the ESP32 sketch in `firmware/esp32/SBR_ESP32_code/`. It reads the MPU-6050 directly over I2C (no sensor library), fuses gyro + accelerometer with a 1-D Kalman filter (pitch axis), and drives both motors with a PID loop at 250 Hz. The Kalman filter in that sketch is the signal processing for this project.
+The main firmware is the ESP32 sketch in `firmware/esp32/SBR_ESP32_code/`. It reads the MPU-6050 directly over I2C (no sensor library), fuses gyro + accelerometer with a 1-D Kalman filter (pitch axis), and drives both motors with a PID loop at 250 Hz. The PID gains are applied per loop: Kp 70, Ki 1.5, Kd 90, with the integral clamped at ±300. The Kalman filter in that sketch is the signal processing for this project.
 
 1. Install the ESP32 board package in the Arduino IDE.
-2. Run `firmware/esp32/SBR_DRV8833_test/` first to check motor wiring and direction.
+2. Run `firmware/esp32/SBR_DRV8833_test/` first to check the motors turn.
 3. Open `firmware/esp32/SBR_ESP32_code/SBR_ESP32_code.ino` and upload with the battery disconnected.
 
-The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, kept for reference.
+The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, kept for reference. It uses the MPU6050\_light library for the tilt angle (no Kalman filter, no raw register reads) with a per-loop PID, driving the L293D.
 
 ## PCB
 
@@ -79,12 +79,12 @@ The earlier Arduino Uno + L293D prototype is in `firmware/arduino-prototype/`, k
 - [ ] PCB assembled
 - [x] MPU-6050 readings verified on hardware
 - [x] Kalman filter verified on hardware
-- [x] PID tuned and robot balancing
+- [x] PID tuned and robot balancing (breadboard prototype)
 
 ## Dependencies
 
 - Arduino IDE with the ESP32 board package
-- MPU6050_light library (Arduino Uno prototype only)
+- MPU6050\_light library (Arduino Uno prototype only)
 
 ## Licence
 
